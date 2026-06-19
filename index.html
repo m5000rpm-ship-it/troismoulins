@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troismoulins | Конфигуратор шоколадных изделий</title>
+  <meta name="description" content="Конфигуратор заказа премиальных шоколадных изделий Troismoulins.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chocolate: #2C1A0E;
+      --gold: #C9A84C;
+      --cream: #FAF6F0;
+      --text: #1A1A1A;
+      --white: #FFFFFF;
+      --muted: #75695F;
+      --line: rgba(44, 26, 14, 0.14);
+      --shadow: 0 24px 70px rgba(44, 26, 14, 0.14);
+      --radius-lg: 30px;
+      --radius-md: 22px;
+      --radius-sm: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Inter", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(201, 168, 76, 0.22), transparent 30rem),
+        linear-gradient(135deg, rgba(44, 26, 14, 0.06), transparent 28rem),
+        var(--cream);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.36;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(44, 26, 14, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(44, 26, 14, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, #000, transparent 78%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 0 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--chocolate);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(201, 168, 76, 0.56);
+      border-radius: 50%;
+      background: var(--chocolate);
+      box-shadow: 0 10px 30px rgba(44, 26, 14, 0.18);
+    }
+
+    .brand-mark svg {
+      width: 28px;
+      height: 28px;
+      color: var(--gold);
+    }
+
+    .brand-name {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .topbar-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 10px 16px;
+      color: var(--chocolate);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(201, 168, 76, 0.5);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-note::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(201, 168, 76, 0.14);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: 34px;
+      align-items: stretch;
+      margin-bottom: 30px;
+    }
+
+    .hero-card,
+    .summary-card,
+    .configurator,
+    .contacts {
+      border: 1px solid rgba(44, 26, 14, 0.1);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 440px;
+      padding: clamp(30px, 6vw, 72px);
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(44, 26, 14, 0.92), rgba(44, 26, 14, 0.72)),
+        radial-gradient(circle at 82% 18%, rgba(201, 168, 76, 0.46), transparent 20rem),
+        var(--chocolate);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -110px;
+      bottom: -150px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(201, 168, 76, 0.42);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.16), transparent 62%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: inherit;
+      line-height: 0.95;
+    }
+
+    h1 {
+      max-width: 680px;
+      font-size: clamp(3.2rem, 8vw, 7.2rem);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      max-width: 610px;
+    }
+
+    .hero-description {
+      max-width: 560px;
+      margin: 26px 0 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 22px;
+      color: var(--chocolate);
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--gold);
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(201, 168, 76, 0.26);
+      outline: none;
+    }
+
+    .button.secondary {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding: clamp(24px, 4vw, 34px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68)),
+        rgba(250, 246, 240, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .summary-card h2 {
+      color: var(--chocolate);
+      font-size: clamp(2.1rem, 4vw, 3.6rem);
+      letter-spacing: -0.035em;
+    }
+
+    .summary-lead {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 13px;
+      margin: 0;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-row dt {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .summary-row dd {
+      margin: 0;
+      color: var(--chocolate);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .volume-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px;
+      border: 1px solid rgba(201, 168, 76, 0.46);
+      border-radius: var(--radius-md);
+      background: rgba(201, 168, 76, 0.12);
+    }
+
+    .volume-badge span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .volume-badge strong {
+      color: var(--chocolate);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .configurator,
+    .contacts {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+    }
+
+    .configurator {
+      overflow: hidden;
+      padding: clamp(22px, 4vw, 36px);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .section-heading h2 {
+      color: var(--chocolate);
+      font-size: clamp(2.1rem, 5vw, 4.1rem);
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: right;
+    }
+
+    .step {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .step:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--chocolate);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .step-number {
+      display: inline-grid;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: var(--chocolate);
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 900;
+      border: 1px solid rgba(201, 168, 76, 0.62);
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.16);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      min-height: 132px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px;
+      color: var(--text);
+      text-align: left;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #fff, rgba(250, 246, 240, 0.72));
+      box-shadow: 0 12px 34px rgba(44, 26, 14, 0.07);
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .option-card:hover,
+    .option-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(201, 168, 76, 0.5);
+      box-shadow: 0 18px 44px rgba(44, 26, 14, 0.11);
+      outline: none;
+    }
+
+    .option-card.active {
+      border-color: var(--gold);
+      background:
+        linear-gradient(180deg, rgba(201, 168, 76, 0.16), rgba(255, 255, 255, 0.9)),
+        #fff;
+      box-shadow: 0 18px 46px rgba(201, 168, 76, 0.18);
+    }
+
+    .option-card.active::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(201, 168, 76, 0.16);
+    }
+
+    .option-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      color: var(--gold);
+      border: 1px solid rgba(201, 168, 76, 0.34);
+      border-radius: 16px;
+      background: rgba(44, 26, 14, 0.95);
+    }
+
+    .option-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke-width: 1.7;
+    }
+
+    .option-label {
+      color: var(--chocolate);
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .range-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #fff, rgba(250, 246, 240, 0.76));
+    }
+
+    .range-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .range-top span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .range-value {
+      color: var(--chocolate);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      appearance: none;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--gold) var(--range-progress, 19.19%), rgba(44, 26, 14, 0.15) var(--range-progress, 19.19%));
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      width: 26px;
+      height: 26px;
+      appearance: none;
+      border: 5px solid var(--white);
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 8px 22px rgba(44, 26, 14, 0.24);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border: 5px solid var(--white);
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 8px 22px rgba(44, 26, 14, 0.24);
+      cursor: pointer;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .contacts {
+      position: sticky;
+      top: 24px;
+      padding: clamp(22px, 4vw, 30px);
+    }
+
+    .contacts h2 {
+      color: var(--chocolate);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      letter-spacing: -0.035em;
+    }
+
+    .contacts-text {
+      margin: 12px 0 24px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      color: var(--chocolate);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(44, 26, 14, 0.15);
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+      color: var(--text);
+      font: inherit;
+      background: rgba(255, 255, 255, 0.88);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.14);
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 116px;
+      resize: vertical;
+    }
+
+    .submit-button {
+      width: 100%;
+      min-height: 58px;
+      margin-top: 6px;
+      color: var(--chocolate);
+      border: 0;
+      border-radius: 999px;
+      background: var(--gold);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    }
+
+    .submit-button:hover,
+    .submit-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(201, 168, 76, 0.28);
+      outline: none;
+    }
+
+    .submit-button:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .message {
+      display: none;
+      margin: 16px 0 0;
+      padding: 14px 16px;
+      color: var(--chocolate);
+      font-weight: 800;
+      line-height: 1.45;
+      border: 1px solid rgba(201, 168, 76, 0.45);
+      border-radius: var(--radius-sm);
+      background: rgba(201, 168, 76, 0.13);
+    }
+
+    .message.visible {
+      display: block;
+    }
+
+    .message.error {
+      color: #7B241C;
+      border-color: rgba(123, 36, 28, 0.28);
+      background: rgba(123, 36, 28, 0.08);
+    }
+
+    .footer {
+      padding: 34px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 1040px) {
+      .hero,
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+
+      .contacts {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100% - 22px, 1180px);
+        padding-top: 18px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-bottom: 22px;
+      }
+
+      .topbar-note {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-card {
+        min-height: auto;
+        border-radius: 24px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .summary-card,
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 12px;
+        text-align: left;
+      }
+
+      .options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .option-card {
+        min-height: 126px;
+        padding: 15px;
+      }
+
+      .summary-list {
+        margin-top: 22px;
+      }
+
+      .summary-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .summary-row dd {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .range-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .brand-name {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar" aria-label="Шапка сайта">
+      <a class="brand" href="#" aria-label="Troismoulins">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 7L35 14V34L24 41L13 34V14L24 7Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 18H32M16 24H32M16 30H32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Troismoulins</span>
+          <span class="brand-subtitle">Chocolaterie</span>
+        </span>
+      </a>
+      <div class="topbar-note">Премиальный заказ от 10 кг</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="eyebrow">Maison du chocolat</span>
+            <h1 id="hero-title">Соберите свою коллекцию шоколада</h1>
+            <p class="hero-description">
+              Выберите изделие, форму, шоколад, начинку и упаковку. Мы подготовим
+              индивидуальное коммерческое предложение для брендов, мероприятий и подарочных серий.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#configurator">Начать конфигурацию</a>
+              <a class="button secondary" href="#contacts">Оставить контакты</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-labelledby="summary-title">
+          <div>
+            <span class="eyebrow">Ваш заказ</span>
+            <h2 id="summary-title">Предварительная спецификация</h2>
+            <p class="summary-lead">
+              Конфигурация обновляется сразу после выбора. Менеджер уточнит детали производства и сроков.
+            </p>
+          </div>
+          <dl class="summary-list">
+            <div class="summary-row">
+              <dt>Тип изделия</dt>
+              <dd id="summary-product">Конфета</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Форма</dt>
+              <dd id="summary-shape">Круглая</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Шоколад</dt>
+              <dd id="summary-chocolate">Тёмный</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Начинка</dt>
+              <dd id="summary-filling">Без начинки</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Упаковка</dt>
+              <dd id="summary-packaging">Фольга</dd>
+            </div>
+          </dl>
+          <div class="volume-badge">
+            <div>
+              <span>Объём</span>
+              <strong id="summary-volume">200 кг</strong>
+            </div>
+            <svg width="54" height="54" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+              <circle cx="27" cy="27" r="25" stroke="#C9A84C" stroke-width="2"/>
+              <path d="M18 30C18 22 24 17 32 17C35 17 38 19 38 22C38 28 28 27 28 34" stroke="#2C1A0E" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 36H36" stroke="#2C1A0E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </aside>
+      </section>
+
+      <div class="main-grid">
+        <section class="configurator" id="configurator" aria-labelledby="configurator-title">
+          <div class="section-heading">
+            <h2 id="configurator-title">Конфигуратор</h2>
+            <p>Каждый параметр можно изменить до отправки заявки. Активный выбор отмечен золотой рамкой.</p>
+          </div>
+
+          <div class="step" data-step="product">
+            <h3 class="step-title"><span class="step-number">01</span>Тип изделия</h3>
+            <div class="options" role="group" aria-label="Тип изделия">
+              <button class="option-card active" type="button" data-value="Конфета">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M14 20L9 16M14 28L9 32M34 20L39 16M34 28L39 32M15 18H33V30H15V18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="option-label">Конфета</span>
+              </button>
+              <button class="option-card" type="button" data-value="Плитка">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M12 12H36V36H12V12Z" stroke="currentColor"/><path d="M12 24H36M24 12V36" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Плитка</span>
+              </button>
+              <button class="option-card" type="button" data-value="Батончик">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M10 18C10 15.8 11.8 14 14 14H34C36.2 14 38 15.8 38 18V30C38 32.2 36.2 34 34 34H14C11.8 34 10 32.2 10 30V18Z" stroke="currentColor"/><path d="M17 14V34M31 14V34" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Батончик</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step" data-step="shape">
+            <h3 class="step-title"><span class="step-number">02</span>Форма</h3>
+            <div class="options" role="group" aria-label="Форма">
+              <button class="option-card active" type="button" data-value="Круглая">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="13" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Круглая</span>
+              </button>
+              <button class="option-card" type="button" data-value="Квадратная">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M14 14H34V34H14V14Z" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Квадратная</span>
+              </button>
+              <button class="option-card" type="button" data-value="Сердечко">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M24 36S12 29 12 20C12 16 15 13 19 13C21.5 13 23.2 14.3 24 16C24.8 14.3 26.5 13 29 13C33 13 36 16 36 20C36 29 24 36 24 36Z" stroke="currentColor" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="option-label">Сердечко</span>
+              </button>
+              <button class="option-card" type="button" data-value="Купол">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M12 32C13 21 18 15 24 15C30 15 35 21 36 32H12Z" stroke="currentColor" stroke-linejoin="round"/><path d="M10 36H38" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Купол</span>
+              </button>
+              <button class="option-card" type="button" data-value="Ракушка">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M12 33C13 22 18 14 24 14C30 14 35 22 36 33H12Z" stroke="currentColor" stroke-linejoin="round"/><path d="M24 14V33M17 22L21 33M31 22L27 33M13 30H35" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Ракушка</span>
+              </button>
+              <button class="option-card" type="button" data-value="Своя форма">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M16 31C13 26 15 17 22 18C24 12 35 14 34 22C40 25 36 36 28 34C25 39 18 37 16 31Z" stroke="currentColor" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="option-label">Своя форма</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step" data-step="chocolate">
+            <h3 class="step-title"><span class="step-number">03</span>Вид шоколада</h3>
+            <div class="options" role="group" aria-label="Вид шоколада">
+              <button class="option-card active" type="button" data-value="Тёмный">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M14 12H34V36H14V12Z" stroke="currentColor"/><path d="M14 20H34M14 28H34M24 12V36" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Тёмный</span>
+              </button>
+              <button class="option-card" type="button" data-value="Молочный">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M16 16H32V36H16V16Z" stroke="currentColor"/><path d="M19 16C19 12 29 12 29 16" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Молочный</span>
+              </button>
+              <button class="option-card" type="button" data-value="Белый">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M15 16C20 10 28 10 33 16C37 22 34 32 24 37C14 32 11 22 15 16Z" stroke="currentColor" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="option-label">Белый</span>
+              </button>
+              <button class="option-card" type="button" data-value="Рубиновый">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M24 11L35 18V30L24 37L13 30V18L24 11Z" stroke="currentColor" stroke-linejoin="round"/><path d="M24 11V37M13 18L35 30M35 18L13 30" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Рубиновый</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step" data-step="filling">
+            <h3 class="step-title"><span class="step-number">04</span>Начинка</h3>
+            <div class="options" role="group" aria-label="Начинка">
+              <button class="option-card active" type="button" data-value="Без начинки">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M14 24H34" stroke="currentColor" stroke-linecap="round"/><path d="M24 14C29.5 14 34 18.5 34 24C34 29.5 29.5 34 24 34C18.5 34 14 29.5 14 24C14 18.5 18.5 14 24 14Z" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Без начинки</span>
+              </button>
+              <button class="option-card" type="button" data-value="Пралине">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><circle cx="20" cy="21" r="5" stroke="currentColor"/><circle cx="29" cy="28" r="6" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Пралине</span>
+              </button>
+              <button class="option-card" type="button" data-value="Ганаш">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M13 30C18 20 30 38 35 18" stroke="currentColor" stroke-linecap="round"/><path d="M13 36H35" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Ганаш</span>
+              </button>
+              <button class="option-card" type="button" data-value="Карамель">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M16 14C20 18 28 18 32 14M16 34C20 30 28 30 32 34" stroke="currentColor" stroke-linecap="round"/><path d="M15 18H33V30H15V18Z" stroke="currentColor"/></svg>
+                </span>
+                <span class="option-label">Карамель</span>
+              </button>
+              <button class="option-card" type="button" data-value="Орех">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M18 33C12 26 16 15 24 13C32 15 36 26 30 33C27 37 21 37 18 33Z" stroke="currentColor" stroke-linejoin="round"/><path d="M24 13C22 21 23 29 30 33" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Орех</span>
+              </button>
+              <button class="option-card" type="button" data-value="Марципан">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M18 14H30L36 24L30 34H18L12 24L18 14Z" stroke="currentColor" stroke-linejoin="round"/><path d="M18 14L30 34M30 14L18 34" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Марципан</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step" data-step="packaging">
+            <h3 class="step-title"><span class="step-number">05</span>Упаковка</h3>
+            <div class="options" role="group" aria-label="Упаковка">
+              <button class="option-card active" type="button" data-value="Фольга">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M14 14H34V34H14V14Z" stroke="currentColor"/><path d="M18 14L34 30M14 22L26 34" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Фольга</span>
+              </button>
+              <button class="option-card" type="button" data-value="Flow-pack">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M11 18H37V30H11V18Z" stroke="currentColor"/><path d="M11 18L7 14M11 30L7 34M37 18L41 14M37 30L41 34" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Flow-pack</span>
+              </button>
+              <button class="option-card" type="button" data-value="Подарочная коробка">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M12 20H36V36H12V20Z" stroke="currentColor"/><path d="M10 16H38V20H10V16Z" stroke="currentColor"/><path d="M24 16V36M18 16C15 13 18 10 24 16C30 10 33 13 30 16" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Подарочная коробка</span>
+              </button>
+              <button class="option-card" type="button" data-value="Весовой">
+                <span class="option-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><path d="M15 20H33L36 36H12L15 20Z" stroke="currentColor" stroke-linejoin="round"/><path d="M19 20C19 14 29 14 29 20" stroke="currentColor" stroke-linecap="round"/></svg>
+                </span>
+                <span class="option-label">Весовой</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step">
+            <h3 class="step-title"><span class="step-number">06</span>Объём заказа</h3>
+            <div class="range-card">
+              <div class="range-top">
+                <span>Выберите объём производства</span>
+                <output class="range-value" id="volume-output" for="volume">200 кг</output>
+              </div>
+              <input id="volume" name="volume" type="range" min="10" max="1000" step="10" value="200" aria-label="Объём заказа в килограммах">
+              <div class="range-scale" aria-hidden="true">
+                <span>10 кг</span>
+                <span>1000 кг</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="contacts" id="contacts" aria-labelledby="contacts-title">
+          <h2 id="contacts-title">Контакты</h2>
+          <p class="contacts-text">
+            Оставьте данные, и менеджер Troismoulins свяжется с вами для уточнения рецептуры и упаковки.
+          </p>
+          <form class="form" id="order-form">
+            <div class="field">
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Ваше имя">
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__">
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="comment">Комментарий</label>
+              <textarea id="comment" name="comment" placeholder="Расскажите о задаче, брендинге или желаемых сроках"></textarea>
+            </div>
+            <button class="submit-button" type="submit">Отправить заказ</button>
+            <p class="message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Troismoulins — премиальный шоколад для изысканных заказов.
+    </footer>
+  </div>
+
+  <script>
+    const BITRIX_WEBHOOK_URL = "BITRIX_WEBHOOK_URL";
+
+    const orderState = {
+      product: "Конфета",
+      shape: "Круглая",
+      chocolate: "Тёмный",
+      filling: "Без начинки",
+      packaging: "Фольга",
+      volume: 200
+    };
+
+    const summaryFields = {
+      product: document.getElementById("summary-product"),
+      shape: document.getElementById("summary-shape"),
+      chocolate: document.getElementById("summary-chocolate"),
+      filling: document.getElementById("summary-filling"),
+      packaging: document.getElementById("summary-packaging")
+    };
+
+    const volumeInput = document.getElementById("volume");
+    const volumeOutput = document.getElementById("volume-output");
+    const summaryVolume = document.getElementById("summary-volume");
+    const orderForm = document.getElementById("order-form");
+    const formMessage = document.getElementById("form-message");
+    const submitButton = orderForm.querySelector(".submit-button");
+
+    function updateSummary() {
+      Object.entries(summaryFields).forEach(([key, element]) => {
+        element.textContent = orderState[key];
+      });
+
+      const volumeText = `${orderState.volume} кг`;
+      volumeOutput.textContent = volumeText;
+      summaryVolume.textContent = volumeText;
+    }
+
+    function updateRangeProgress() {
+      const min = Number(volumeInput.min);
+      const max = Number(volumeInput.max);
+      const value = Number(volumeInput.value);
+      const progress = ((value - min) / (max - min)) * 100;
+      volumeInput.style.setProperty("--range-progress", `${progress}%`);
+    }
+
+    document.querySelectorAll(".step[data-step]").forEach((step) => {
+      const stepName = step.dataset.step;
+
+      step.querySelectorAll(".option-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          step.querySelectorAll(".option-card").forEach((option) => {
+            option.classList.remove("active");
+            option.setAttribute("aria-pressed", "false");
+          });
+
+          card.classList.add("active");
+          card.setAttribute("aria-pressed", "true");
+          orderState[stepName] = card.dataset.value;
+          updateSummary();
+        });
+
+        card.setAttribute("aria-pressed", card.classList.contains("active") ? "true" : "false");
+      });
+    });
+
+    volumeInput.addEventListener("input", () => {
+      orderState.volume = Number(volumeInput.value);
+      updateSummary();
+      updateRangeProgress();
+    });
+
+    orderForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(orderForm);
+      const payload = {
+        configuration: { ...orderState },
+        contact: {
+          name: formData.get("name"),
+          phone: formData.get("phone"),
+          email: formData.get("email"),
+          comment: formData.get("comment")
+        },
+        source: "Troismoulins configurator"
+      };
+
+      formMessage.className = "message";
+      formMessage.textContent = "";
+      submitButton.disabled = true;
+      submitButton.textContent = "Отправляем...";
+
+      try {
+        await fetch(BITRIX_WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        formMessage.textContent = "Спасибо! Менеджер свяжется с вами в течение часа.";
+        formMessage.classList.add("visible");
+        orderForm.reset();
+      } catch (error) {
+        formMessage.textContent = "Не удалось отправить заявку. Проверьте URL вебхука Битрикс24 и повторите отправку.";
+        formMessage.classList.add("visible", "error");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Отправить заказ";
+      }
+    });
+
+    updateSummary();
+    updateRangeProgress();
+  </script>
+</body>
+</html>
