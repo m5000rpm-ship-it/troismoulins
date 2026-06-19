@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trois Moulins — конфигуратор шоколада</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f1e8;
+      --card: #fffaf2;
+      --ink: #2c1c13;
+      --muted: #7c6659;
+      --accent: #8a4f2a;
+      --accent-soft: #ead6c6;
+      --line: #e1cdbd;
+      --shadow: 0 20px 60px rgba(62, 36, 22, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 32rem),
+        linear-gradient(135deg, #fbf4ea 0%, var(--bg) 48%, #ead7c5 100%);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .hero {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 0.95;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid rgba(138, 79, 42, 0.16);
+      border-radius: 28px;
+      background: rgba(255, 250, 242, 0.88);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .configurator {
+      display: grid;
+      gap: 18px;
+      padding: 24px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.58);
+      padding: 20px;
+    }
+
+    .step-header {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .step-number {
+      display: inline-grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .step h2 {
+      margin-bottom: 2px;
+      font-size: 22px;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .option,
+    .color-option,
+    .choice {
+      cursor: pointer;
+    }
+
+    .option input,
+    .choice input,
+    .color-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option span,
+    .choice span {
+      display: block;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffaf5;
+      padding: 12px 14px;
+      color: var(--ink);
+      font-weight: 700;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .option input:checked + span,
+    .choice input:checked + span {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent), 0 8px 20px rgba(138, 79, 42, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .field,
+    .substep {
+      display: grid;
+      gap: 8px;
+    }
+
+    label.field > span,
+    .substep-title {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    select,
+    input[type="number"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fffaf5;
+      padding: 12px 14px;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(138, 79, 42, 0.24);
+      border-color: var(--accent);
+    }
+
+    .decor-controls {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 10px;
+    }
+
+    .color-option span {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      min-height: 84px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffaf5;
+      padding: 10px 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .color-dot {
+      display: block;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(44, 28, 19, 0.18);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .color-option input:checked + span {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent), 0 8px 20px rgba(138, 79, 42, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .kit-grid {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kit-card {
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+      background: rgba(255, 250, 245, 0.72);
+      padding: 16px;
+    }
+
+    .kit-card h3 {
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+
+    .preview-card {
+      position: sticky;
+      top: 24px;
+      display: grid;
+      gap: 18px;
+      padding: 24px;
+    }
+
+    .preview-card h2 {
+      margin-bottom: 0;
+    }
+
+    .preview-frame {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.7) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.7) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.7) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.7) 75%);
+      background-color: #f2e3d4;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      background-size: 24px 24px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .summary {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(138, 79, 42, 0.12);
+      padding-bottom: 8px;
+    }
+
+    .summary dt {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .summary dd {
+      margin: 0;
+      text-align: right;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 24px;
+    }
+
+    .contact-form h2 {
+      margin-bottom: 0;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      padding: 14px 22px;
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .layout,
+      .kit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Trois Moulins</p>
+      <h1 id="page-title">Конфигуратор шоколада ручной работы</h1>
+      <p class="lead">Соберите изделие по форме, вкусу, упаковке, объёму и декору — превью обновится сразу после выбора.</p>
+    </section>
+
+    <div class="layout">
+      <form class="panel configurator" id="configurator">
+        <section class="step" aria-labelledby="step-type-title">
+          <div class="step-header">
+            <span class="step-number">01</span>
+            <div>
+              <h2 id="step-type-title">Тип изделия</h2>
+              <p>Выберите базовый формат заказа.</p>
+            </div>
+          </div>
+          <div class="options" id="productTypeOptions">
+            <label class="option"><input type="radio" name="productType" value="candy" checked><span>Конфета</span></label>
+            <label class="option"><input type="radio" name="productType" value="bar"><span>Плитка</span></label>
+            <label class="option"><input type="radio" name="productType" value="stick"><span>Батончик</span></label>
+            <label class="option"><input type="radio" name="productType" value="kit"><span>Комплект</span></label>
+          </div>
+        </section>
+
+        <div id="singleProductSteps">
+          <section class="step" aria-labelledby="step-shape-title">
+            <div class="step-header">
+              <span class="step-number">02</span>
+              <div>
+                <h2 id="step-shape-title">Форма</h2>
+                <p>Форма влияет на визуализацию изделия.</p>
+              </div>
+            </div>
+            <div class="options" id="shapeOptions"></div>
+          </section>
+
+          <section class="step" aria-labelledby="step-chocolate-title">
+            <div class="step-header">
+              <span class="step-number">03</span>
+              <div>
+                <h2 id="step-chocolate-title">Шоколад</h2>
+                <p>Основа изделия.</p>
+              </div>
+            </div>
+            <div class="options" id="chocolateOptions"></div>
+          </section>
+
+          <section class="step" id="fillingStep" aria-labelledby="step-filling-title">
+            <div class="step-header">
+              <span class="step-number">04</span>
+              <div>
+                <h2 id="step-filling-title">Начинка</h2>
+                <p>Для плитки и батончика можно оставить без начинки.</p>
+              </div>
+            </div>
+            <div class="options" id="fillingOptions"></div>
+          </section>
+
+          <section class="step" aria-labelledby="step-packaging-title">
+            <div class="step-header">
+              <span class="step-number">05</span>
+              <div>
+                <h2 id="step-packaging-title">Упаковка</h2>
+                <p>От упаковки зависит расчёт объёма.</p>
+              </div>
+            </div>
+            <div class="options" id="packagingOptions"></div>
+          </section>
+
+          <section class="step" aria-labelledby="step-volume-title">
+            <div class="step-header">
+              <span class="step-number">06</span>
+              <div>
+                <h2 id="step-volume-title">Объём</h2>
+                <p>Укажите количество в подходящем формате.</p>
+              </div>
+            </div>
+            <div class="field-grid" id="volumeFields"></div>
+          </section>
+
+          <section class="step" aria-labelledby="step-decor-title">
+            <div class="step-header">
+              <span class="step-number">07</span>
+              <div>
+                <h2 id="step-decor-title">Декор</h2>
+                <p>Сначала выберите дизайн поверхности, затем цвета.</p>
+              </div>
+            </div>
+            <div id="singleDecor"></div>
+          </section>
+        </div>
+
+        <div class="kit-grid" id="kitSteps">
+          <section class="kit-card" aria-labelledby="kit-candy-title">
+            <h3 id="kit-candy-title">Конфеты</h3>
+            <div class="step">
+              <div class="step-header">
+                <span class="step-number">02</span>
+                <div>
+                  <h2>Форма</h2>
+                  <p>Форма конфет в комплекте.</p>
+                </div>
+              </div>
+              <div class="options" id="kitCandyShapeOptions"></div>
+            </div>
+            <div class="step">
+              <div class="step-header">
+                <span class="step-number">03</span>
+                <div>
+                  <h2>Шоколад</h2>
+                  <p>Основа конфет.</p>
+                </div>
+              </div>
+              <div class="options" id="kitCandyChocolateOptions"></div>
+            </div>
+            <div class="step">
+              <div class="step-header">
+                <span class="step-number">04</span>
+                <div>
+                  <h2>Начинка</h2>
+                  <p>Начинка конфет.</p>
+                </div>
+              </div>
+              <div class="options" id="kitCandyFillingOptions"></div>
+            </div>
+            <div class="step">
+              <div class="step-header">
+                <span class="step-number">05</span>
+                <div>
+                  <h2>Декор</h2>
+                  <p>Декор конфет.</p>
+                </div>
+              </div>
+              <div id="kitCandyDecor"></div>
+            </div>
+          </section>
+
+          <section class="kit-card" aria-labelledby="kit-bar-title">
+            <h3 id="kit-bar-title">Плитка</h3>
+            <div class="step">
+              <div class="step-header">
+                <span class="step-number">02</span>
+                <div>
+                  <h2>Шоколад</h2>
+                  <p>Основа плитки.</p>
+                </div>
+              </div>
+              <div class="options" id="kitBarChocolateOptions"></div>
+            </div>
+            <div class="step">
+              <div class="step-header">
+                <span class="step-number">03</span>
+                <div>
+                  <h2>Декор</h2>
+                  <p>Надпись доступна для плитки.</p>
+                </div>
+              </div>
+              <div id="kitBarDecor"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="step" id="kitVolumeStep" aria-labelledby="kit-volume-title" hidden>
+          <div class="step-header">
+            <span class="step-number">06</span>
+            <div>
+              <h2 id="kit-volume-title">Объём</h2>
+              <p>Для комплекта укажите количество готовых наборов.</p>
+            </div>
+          </div>
+          <div class="field-grid" id="kitVolumeFields"></div>
+        </section>
+      </form>
+
+      <aside class="panel preview-card" aria-labelledby="preview-title">
+        <div>
+          <p class="eyebrow">Live preview</p>
+          <h2 id="preview-title">SVG-превью</h2>
+        </div>
+        <div class="preview-frame">
+          <svg id="previewSvg" viewBox="0 0 360 300" role="img" aria-label="Предпросмотр шоколадного изделия"></svg>
+        </div>
+        <dl class="summary" id="summary"></dl>
+      </aside>
+    </div>
+
+    <form class="panel contact-form" id="contactForm">
+      <div>
+        <p class="eyebrow">Контакты</p>
+        <h2>Куда отправить расчёт</h2>
+      </div>
+      <div class="field-grid">
+        <label class="field">
+          <span>Имя</span>
+          <input type="text" name="name" autocomplete="name" placeholder="Ваше имя">
+        </label>
+        <label class="field">
+          <span>Телефон или email</span>
+          <input type="text" name="contact" autocomplete="email" placeholder="+7 или email">
+        </label>
+      </div>
+      <label class="field">
+        <span>Комментарий</span>
+        <textarea name="message" rows="4" placeholder="Пожелания по срокам, доставке или вкусу"></textarea>
+      </label>
+      <button class="button" type="submit">Отправить заявку</button>
+    </form>
+  </main>
+
+  <script>
+    const COLORS = [
+      ["Белый", "#FFFFFF"],
+      ["Кремовый", "#FFF8E7"],
+      ["Молочный", "#F5DEB3"],
+      ["Розовый", "#FFB6C1"],
+      ["Малиновый", "#DC143C"],
+      ["Красный", "#C0392B"],
+      ["Бордо", "#800020"],
+      ["Оранжевый", "#FF8C00"],
+      ["Жёлтый", "#FFD700"],
+      ["Золотой", "#C9A84C"],
+      ["Мятный", "#98FF98"],
+      ["Зелёный", "#2ECC71"],
+      ["Бирюзовый", "#00CED1"],
+      ["Голубой", "#87CEEB"],
+      ["Синий", "#3498DB"],
+      ["Фиолетовый", "#8E44AD"],
+      ["Лавандовый", "#E6E6FA"],
+      ["Чёрный", "#1A1A1A"],
+      ["Серый", "#808080"],
+      ["Коричневый", "#6F4E37"]
+    ];
+
+    const SURFACES = [
+      { value: "none", label: "Без окрашивания" },
+      { value: "solid", label: "Однотонный" },
+      { value: "small-splash", label: "Мелкие брызги" },
+      { value: "large-splash", label: "Крупные брызги" },
+      { value: "gradient", label: "Градиент" },
+      { value: "strokes", label: "Мазки" },
+      { value: "text", label: "Надпись" }
+    ];
+
+    const SHAPES = [
+      { value: "circle", label: "Круг" },
+      { value: "square", label: "Квадрат" },
+      { value: "heart", label: "Сердце" },
+      { value: "dome", label: "Купол" },
+      { value: "shell", label: "Ракушка" }
+    ];
+
+    const CHOCOLATES = [
+      { value: "dark", label: "Тёмный" },
+      { value: "milk", label: "Молочный" },
+      { value: "white", label: "Белый" },
+      { value: "ruby", label: "Рубиновый" }
+    ];
+
+    const FILLINGS = [
+      { value: "none", label: "Без начинки" },
+      { value: "caramel", label: "Карамель" },
+      { value: "nuts", label: "Ореховая" },
+      { value: "berry", label: "Ягодная" }
+    ];
+
+    const PACKAGING = {
+      candy: [
+        { value: "bulk", label: "Весовой" },
+        { value: "box", label: "Коробка" }
+      ],
+      bar: [
+        { value: "none", label: "Без коробки" },
+        { value: "box", label: "В коробке" }
+      ],
+      stick: [
+        { value: "none", label: "Без коробки" },
+        { value: "box", label: "В коробке" }
+      ]
+    };
+
+    const TYPE_LABELS = {
+      candy: "Конфета",
+      bar: "Плитка",
+      stick: "Батончик",
+      kit: "Комплект"
+    };
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const defaults = {
+      single: {
+        surface: "none",
+        background: "#FFFFFF",
+        accent: "#C9A84C",
+        text: ""
+      },
+      kitCandy: {
+        surface: "none",
+        background: "#FFFFFF",
+        accent: "#C9A84C",
+        text: ""
+      },
+      kitBar: {
+        surface: "none",
+        background: "#FFFFFF",
+        accent: "#C9A84C",
+        text: ""
+      }
+    };
+
+    const configurator = document.querySelector("#configurator");
+    const productTypeOptions = document.querySelector("#productTypeOptions");
+    const singleProductSteps = document.querySelector("#singleProductSteps");
+    const kitSteps = document.querySelector("#kitSteps");
+    const kitVolumeStep = document.querySelector("#kitVolumeStep");
+    const volumeFields = document.querySelector("#volumeFields");
+    const kitVolumeFields = document.querySelector("#kitVolumeFields");
+    const packagingOptions = document.querySelector("#packagingOptions");
+    const previewSvg = document.querySelector("#previewSvg");
+    const summary = document.querySelector("#summary");
+
+    function createRadioGroup(container, name, items, checkedValue) {
+      container.innerHTML = items.map((item, index) => {
+        const checked = item.value === checkedValue || (!checkedValue && index === 0) ? " checked" : "";
+        return `<label class="option"><input type="radio" name="${name}" value="${item.value}"${checked}><span>${item.label}</span></label>`;
+      }).join("");
+    }
+
+    function createChoiceGroup(name, items, checkedValue) {
+      return items.map((item, index) => {
+        const checked = item.value === checkedValue || (!checkedValue && index === 0) ? " checked" : "";
+        return `<label class="choice"><input type="radio" name="${name}" value="${item.value}"${checked}><span>${item.label}</span></label>`;
+      }).join("");
+    }
+
+    function createPalette(name, checkedValue) {
+      return COLORS.map(([label, value], index) => {
+        const checked = value === checkedValue || (!checkedValue && index === 0) ? " checked" : "";
+        return `
+          <label class="color-option">
+            <input type="radio" name="${name}" value="${value}"${checked}>
+            <span><i class="color-dot" style="background:${value}"></i>${label}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function createDecor(container, namespace, textAllowed) {
+      let currentSurface = getValue(`${namespace}Surface`) || defaults[namespace].surface;
+      const surfaceItems = SURFACES.filter((item) => item.value !== "text" || textAllowed);
+      if (!textAllowed && currentSurface === "text") {
+        currentSurface = "none";
+      }
+
+      const backgroundLabel = currentSurface === "gradient" ? "Цвет 1" : "Цвет фона";
+      const accentLabels = {
+        "small-splash": "Цвет брызг",
+        "large-splash": "Цвет брызг",
+        gradient: "Цвет 2",
+        strokes: "Цвет мазка",
+        text: "Цвет надписи"
+      };
+      const needsBackground = currentSurface !== "none";
+      const needsAccent = Boolean(accentLabels[currentSurface]);
+      const needsText = currentSurface === "text";
+
+      container.innerHTML = `
+        <div class="options">
+          ${createChoiceGroup(`${namespace}Surface`, surfaceItems, currentSurface)}
+        </div>
+        <div class="decor-controls" ${currentSurface === "none" ? "hidden" : ""}>
+          ${needsBackground ? `
+            <div class="substep">
+              <div class="substep-title">${backgroundLabel}</div>
+              <div class="palette">${createPalette(`${namespace}Background`, getValue(`${namespace}Background`) || defaults[namespace].background)}</div>
+            </div>
+          ` : ""}
+          ${needsAccent ? `
+            <div class="substep">
+              <div class="substep-title">${accentLabels[currentSurface]}</div>
+              <div class="palette">${createPalette(`${namespace}Accent`, getValue(`${namespace}Accent`) || defaults[namespace].accent)}</div>
+            </div>
+          ` : ""}
+          ${needsText ? `
+            <label class="field">
+              <span>Текст надписи</span>
+              <input type="text" name="${namespace}Text" maxlength="24" value="${escapeAttribute(getValue(`${namespace}Text`) || defaults[namespace].text)}" placeholder="Например: Merci">
+            </label>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function escapeAttribute(value) {
+      return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function getValue(name) {
+      const field = configurator.elements[name];
+      if (!field) {
+        return "";
+      }
+      if (field instanceof RadioNodeList) {
+        return field.value;
+      }
+      return field.value;
+    }
+
+    function getProductType() {
+      return getValue("productType") || "candy";
+    }
+
+    function updatePackaging() {
+      const type = getProductType();
+      if (type === "kit") {
+        return;
+      }
+      const current = getValue("packaging");
+      const items = PACKAGING[type];
+      const checked = items.some((item) => item.value === current) ? current : items[0].value;
+      createRadioGroup(packagingOptions, "packaging", items, checked);
+    }
+
+    function updateVolumeFields() {
+      const type = getProductType();
+      const packaging = getValue("packaging");
+
+      if (type === "kit") {
+        kitVolumeFields.innerHTML = `
+          <label class="field">
+            <span>Количество комплектов (штук)</span>
+            <input type="number" name="kitQuantity" min="1" step="1" value="${getValue("kitQuantity") || 1}">
+          </label>
+        `;
+        return;
+      }
+
+      if (type === "candy" && packaging === "bulk") {
+        volumeFields.innerHTML = numberField("quantityCandy", "Количество конфет (штук)");
+      }
+
+      if (type === "candy" && packaging === "box") {
+        volumeFields.innerHTML = numberField("quantityCandyBoxes", "Количество коробок") + selectField("candyBoxSize", "Комплектация", [9, 12, 16, 24], " конфеты в коробке");
+      }
+
+      if (type === "bar" && packaging === "none") {
+        volumeFields.innerHTML = numberField("quantityBars", "Количество плиток (штук)");
+      }
+
+      if (type === "bar" && packaging === "box") {
+        volumeFields.innerHTML = numberField("quantityBarBoxes", "Количество коробок") + selectField("barBoxSize", "Комплектация", [1, 2, 3], " плитки в коробке");
+      }
+
+      if (type === "stick" && packaging === "none") {
+        volumeFields.innerHTML = numberField("quantitySticks", "Количество батончиков (штук)");
+      }
+
+      if (type === "stick" && packaging === "box") {
+        volumeFields.innerHTML = numberField("quantityStickBoxes", "Количество коробок") + selectField("stickBoxSize", "Комплектация", [1, 3, 5], " батончиков в коробке");
+      }
+    }
+
+    function numberField(name, label) {
+      return `
+        <label class="field">
+          <span>${label}</span>
+          <input type="number" name="${name}" min="1" step="1" value="${getValue(name) || 1}">
+        </label>
+      `;
+    }
+
+    function selectField(name, label, values, suffix) {
+      const current = getValue(name);
+      return `
+        <label class="field">
+          <span>${label}</span>
+          <select name="${name}">
+            ${values.map((value) => `<option value="${value}"${String(value) === current ? " selected" : ""}>${value}${suffix}</option>`).join("")}
+          </select>
+        </label>
+      `;
+    }
+
+    function updateDecorBlocks() {
+      const type = getProductType();
+      createDecor(document.querySelector("#singleDecor"), "single", type === "bar" || type === "stick");
+      createDecor(document.querySelector("#kitCandyDecor"), "kitCandy", false);
+      createDecor(document.querySelector("#kitBarDecor"), "kitBar", true);
+    }
+
+    function updateMode() {
+      const isKit = getProductType() === "kit";
+      singleProductSteps.hidden = isKit;
+      kitSteps.style.display = isKit ? "grid" : "";
+      kitVolumeStep.hidden = !isKit;
+      updatePackaging();
+      updateDecorBlocks();
+      updateVolumeFields();
+      updatePreview();
+      updateSummary();
+    }
+
+    function selectedDecor(namespace) {
+      const surface = getValue(`${namespace}Surface`) || "none";
+      return {
+        surface,
+        background: getValue(`${namespace}Background`) || defaults[namespace].background,
+        accent: getValue(`${namespace}Accent`) || defaults[namespace].accent,
+        text: getValue(`${namespace}Text`) || ""
+      };
+    }
+
+    function drawShape(parent, shape, fill, idPrefix, transform = "") {
+      const attrs = { fill, transform };
+      if (shape === "circle") {
+        return append(parent, "circle", { ...attrs, cx: 180, cy: 145, r: 82 });
+      }
+      if (shape === "square") {
+        return append(parent, "rect", { ...attrs, x: 104, y: 70, width: 152, height: 152, rx: 22 });
+      }
+      if (shape === "heart") {
+        return append(parent, "path", { ...attrs, d: "M180 229 C118 177 83 147 83 109 C83 78 106 57 136 57 C154 57 169 66 180 82 C191 66 206 57 224 57 C254 57 277 78 277 109 C277 147 242 177 180 229 Z" });
+      }
+      if (shape === "dome") {
+        return append(parent, "path", { ...attrs, d: "M93 211 L267 211 L267 141 C267 84 229 50 180 50 C131 50 93 84 93 141 Z" });
+      }
+      return append(parent, "path", { ...attrs, d: "M91 192 C104 121 139 68 180 55 C221 68 256 121 269 192 C242 178 217 178 180 214 C143 178 118 178 91 192 Z" });
+    }
+
+    function append(parent, tag, attributes) {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.entries(attributes).forEach(([key, value]) => {
+        if (value !== "") {
+          node.setAttribute(key, value);
+        }
+      });
+      parent.appendChild(node);
+      return node;
+    }
+
+    function updatePreview() {
+      const type = getProductType();
+      previewSvg.innerHTML = "";
+      const defs = append(previewSvg, "defs", {});
+
+      if (type === "kit") {
+        drawDecoratedProduct(previewSvg, defs, "circle", selectedDecor("kitCandy"), "kitCandy", "translate(-62 8) scale(0.82)");
+        drawDecoratedProduct(previewSvg, defs, "square", selectedDecor("kitBar"), "kitBar", "translate(68 4) scale(0.92)");
+        append(previewSvg, "text", { x: 180, y: 278, "text-anchor": "middle", fill: "#7c6659", "font-size": 14, "font-weight": 700 }).textContent = "Комплект: конфеты + плитка";
+        return;
+      }
+
+      const shape = getValue("shape") || "circle";
+      drawDecoratedProduct(previewSvg, defs, shape, selectedDecor("single"), "single");
+    }
+
+    function drawDecoratedProduct(svg, defs, shape, decor, idPrefix, transform = "") {
+      const fillId = `${idPrefix}Fill`;
+      const clipId = `${idPrefix}Clip`;
+      let fill = "#6F4E37";
+      if (decor.surface !== "none") {
+        fill = decor.background;
+      }
+      if (decor.surface === "gradient") {
+        const gradient = append(defs, "linearGradient", { id: fillId, x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+        append(gradient, "stop", { offset: "0%", "stop-color": decor.background });
+        append(gradient, "stop", { offset: "100%", "stop-color": decor.accent });
+        fill = `url(#${fillId})`;
+      }
+
+      const group = append(svg, "g", { transform });
+      const shapeNode = drawShape(group, shape, fill, idPrefix);
+      shapeNode.setAttribute("stroke", "rgba(44, 28, 19, 0.22)");
+      shapeNode.setAttribute("stroke-width", "3");
+
+      const clipPath = append(defs, "clipPath", { id: clipId });
+      drawShape(clipPath, shape, "#fff", `${idPrefix}ClipShape`);
+      const surfaceGroup = append(group, "g", { "clip-path": `url(#${clipId})` });
+      drawSurface(surfaceGroup, decor, idPrefix);
+      if (shape === "shell") {
+        drawShellDetails(group);
+      }
+    }
+
+    function drawShellDetails(group) {
+      [
+        "M124 170 C141 151 153 125 160 83",
+        "M158 190 C169 161 176 126 180 61",
+        "M202 190 C191 161 184 126 180 61",
+        "M236 170 C219 151 207 125 200 83"
+      ].forEach((d) => {
+        append(group, "path", {
+          d,
+          fill: "none",
+          stroke: "rgba(44, 28, 19, 0.22)",
+          "stroke-width": 3,
+          "stroke-linecap": "round"
+        });
+      });
+    }
+
+    function drawSurface(group, decor, idPrefix) {
+      if (decor.surface === "small-splash" || decor.surface === "large-splash") {
+        const points = splashPoints(decor.surface === "small-splash" ? 34 : 16);
+        points.forEach((point, index) => {
+          append(group, "circle", {
+            cx: point[0],
+            cy: point[1],
+            r: decor.surface === "small-splash" ? 2 + (index % 3) : 4 + (index % 5),
+            fill: decor.accent,
+            opacity: 0.82
+          });
+        });
+      }
+
+      if (decor.surface === "strokes") {
+        [
+          [120, 105, 180, 76],
+          [143, 154, 229, 112],
+          [111, 188, 189, 150],
+          [188, 205, 247, 177]
+        ].forEach(([x1, y1, x2, y2]) => {
+          append(group, "line", {
+            x1,
+            y1,
+            x2,
+            y2,
+            stroke: decor.accent,
+            "stroke-width": 10,
+            "stroke-linecap": "round",
+            opacity: 0.86
+          });
+        });
+      }
+
+      if (decor.surface === "text") {
+        append(group, "text", {
+          x: 180,
+          y: 151,
+          "text-anchor": "middle",
+          fill: decor.accent,
+          "font-size": 28,
+          "font-family": "Georgia, serif",
+          "font-weight": 700
+        }).textContent = decor.text || "Merci";
+      }
+    }
+
+    function splashPoints(count) {
+      const seed = [
+        [144, 84], [184, 80], [215, 94], [126, 112], [169, 119], [238, 128],
+        [106, 146], [151, 151], [197, 145], [252, 162], [129, 184], [174, 193],
+        [220, 185], [153, 218], [202, 219], [181, 102], [232, 106], [111, 174],
+        [247, 196], [137, 136], [206, 120], [164, 170], [225, 158], [190, 206],
+        [116, 130], [259, 140], [142, 203], [212, 82], [96, 162], [182, 178],
+        [237, 213], [121, 92], [159, 96], [205, 234]
+      ];
+      return seed.slice(0, count);
+    }
+
+    function updateSummary() {
+      const type = getProductType();
+      const rows = [["Тип", TYPE_LABELS[type]]];
+
+      if (type === "kit") {
+        rows.push(["Конфеты", `${labelFor("kitCandyShape", SHAPES)}, ${labelFor("kitCandyChocolate", CHOCOLATES)}, ${labelFor("kitCandyFilling", FILLINGS)}`]);
+        rows.push(["Декор конфет", decorLabel(selectedDecor("kitCandy"))]);
+        rows.push(["Плитка", labelFor("kitBarChocolate", CHOCOLATES)]);
+        rows.push(["Декор плитки", decorLabel(selectedDecor("kitBar"))]);
+        rows.push(["Объём", `${getValue("kitQuantity") || 1} комплектов`]);
+      } else {
+        rows.push(["Форма", labelFor("shape", SHAPES)]);
+        rows.push(["Шоколад", labelFor("chocolate", CHOCOLATES)]);
+        rows.push(["Начинка", labelFor("filling", FILLINGS)]);
+        rows.push(["Упаковка", labelFor("packaging", PACKAGING[type] || [])]);
+        rows.push(["Объём", volumeLabel(type)]);
+        rows.push(["Декор", decorLabel(selectedDecor("single"))]);
+      }
+
+      summary.innerHTML = rows.map(([term, description]) => `<div><dt>${term}</dt><dd>${description}</dd></div>`).join("");
+    }
+
+    function labelFor(name, items) {
+      const value = getValue(name);
+      return items.find((item) => item.value === value)?.label || "—";
+    }
+
+    function volumeLabel(type) {
+      const packaging = getValue("packaging");
+      if (type === "candy" && packaging === "bulk") {
+        return `${getValue("quantityCandy") || 1} конфет`;
+      }
+      if (type === "candy" && packaging === "box") {
+        return `${getValue("quantityCandyBoxes") || 1} коробок по ${getValue("candyBoxSize") || 9} конфет`;
+      }
+      if (type === "bar" && packaging === "none") {
+        return `${getValue("quantityBars") || 1} плиток`;
+      }
+      if (type === "bar" && packaging === "box") {
+        return `${getValue("quantityBarBoxes") || 1} коробок по ${getValue("barBoxSize") || 1} плитки`;
+      }
+      if (type === "stick" && packaging === "none") {
+        return `${getValue("quantitySticks") || 1} батончиков`;
+      }
+      if (type === "stick" && packaging === "box") {
+        return `${getValue("quantityStickBoxes") || 1} коробок по ${getValue("stickBoxSize") || 1} батончиков`;
+      }
+      return "—";
+    }
+
+    function decorLabel(decor) {
+      const surface = SURFACES.find((item) => item.value === decor.surface)?.label || "Без окрашивания";
+      if (decor.surface === "none") {
+        return surface;
+      }
+      if (decor.surface === "text") {
+        return `${surface}: “${decor.text || "Merci"}”`;
+      }
+      return surface;
+    }
+
+    function initialize() {
+      createRadioGroup(document.querySelector("#shapeOptions"), "shape", SHAPES, "circle");
+      createRadioGroup(document.querySelector("#chocolateOptions"), "chocolate", CHOCOLATES, "dark");
+      createRadioGroup(document.querySelector("#fillingOptions"), "filling", FILLINGS, "none");
+      createRadioGroup(document.querySelector("#kitCandyShapeOptions"), "kitCandyShape", SHAPES, "circle");
+      createRadioGroup(document.querySelector("#kitCandyChocolateOptions"), "kitCandyChocolate", CHOCOLATES, "milk");
+      createRadioGroup(document.querySelector("#kitCandyFillingOptions"), "kitCandyFilling", FILLINGS, "caramel");
+      createRadioGroup(document.querySelector("#kitBarChocolateOptions"), "kitBarChocolate", CHOCOLATES, "dark");
+      updateMode();
+    }
+
+    configurator.addEventListener("change", (event) => {
+      const name = event.target.name;
+      if (name === "productType") {
+        updateMode();
+        return;
+      }
+      if (name === "packaging") {
+        updateVolumeFields();
+      }
+      if (name.endsWith("Surface")) {
+        updateDecorBlocks();
+      }
+      updatePreview();
+      updateSummary();
+    });
+
+    configurator.addEventListener("input", () => {
+      updatePreview();
+      updateSummary();
+    });
+
+    document.querySelector("#contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+
+    productTypeOptions.addEventListener("change", updateMode);
+    initialize();
+  </script>
+</body>
+</html>
