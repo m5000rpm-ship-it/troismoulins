@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конфигуратор Trois Moulins</title>
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --paper: #fffaf3;
+      --cocoa: #2c1a0e;
+      --cocoa-2: #4a2e1a;
+      --gold: #c89b56;
+      --gold-soft: #ead6b8;
+      --ink: #2f2117;
+      --muted: #7e6b5c;
+      --line: #eadfd2;
+      --shadow: 0 24px 60px rgba(44, 26, 14, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(200, 155, 86, 0.22), transparent 36rem),
+        linear-gradient(135deg, #fbf4eb 0%, #efe1d1 100%);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 42px 0 56px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 640px;
+      color: var(--cocoa);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 0.94;
+    }
+
+    .hero-copy {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid rgba(234, 223, 210, 0.92);
+      border-radius: 32px;
+      background: rgba(255, 250, 243, 0.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .configurator {
+      padding: 26px;
+    }
+
+    .preview-panel {
+      position: sticky;
+      top: 24px;
+      overflow: hidden;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px;
+      color: #fff7ed;
+      background: var(--cocoa);
+    }
+
+    .preview-header h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .preview-badge {
+      border: 1px solid rgba(250, 246, 240, 0.28);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .svg-preview {
+      display: grid;
+      min-height: 420px;
+      place-items: center;
+      padding: 28px;
+      background: #FAF6F0;
+    }
+
+    .svg-preview svg {
+      width: min(100%, 360px);
+      height: auto;
+      filter: drop-shadow(0 22px 34px rgba(44, 26, 14, 0.18));
+    }
+
+    .preview-footer {
+      display: grid;
+      gap: 10px;
+      padding: 22px 24px 24px;
+      background: var(--paper);
+    }
+
+    .preview-title {
+      margin: 0;
+      color: var(--cocoa);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+    }
+
+    .preview-details {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 8px;
+      border-radius: 24px;
+      background: #f2e6d9;
+    }
+
+    .mode-button {
+      border: 0;
+      border-radius: 18px;
+      padding: 15px 18px;
+      color: var(--cocoa);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 800;
+      transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mode-button.is-active {
+      color: #fff7ed;
+      background: var(--cocoa);
+      box-shadow: 0 14px 28px rgba(44, 26, 14, 0.18);
+    }
+
+    .step {
+      margin: 0 0 24px;
+      padding: 0 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .step h2,
+    .step h3 {
+      margin: 0;
+      color: var(--cocoa);
+      font-size: 22px;
+    }
+
+    .step-kicker {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .option-grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #dfcfbd;
+      border-radius: 18px;
+      padding: 13px 14px;
+      color: var(--cocoa);
+      background: #fffaf3;
+      cursor: pointer;
+      font-weight: 750;
+      text-align: center;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .choice:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 24px rgba(44, 26, 14, 0.1);
+    }
+
+    .choice.is-selected {
+      border-color: var(--cocoa);
+      color: #fff7ed;
+      background: var(--cocoa);
+      box-shadow: 0 15px 30px rgba(44, 26, 14, 0.2);
+    }
+
+    .product-type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      display: grid;
+      min-height: 172px;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+      align-content: start;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 26px;
+      padding: 20px 16px 18px;
+      color: #fff7ed;
+      background: #2c1a0e;
+      box-shadow: 0 18px 36px rgba(44, 26, 14, 0.22);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, outline-color 0.18s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px rgba(44, 26, 14, 0.28);
+    }
+
+    .product-card.is-selected {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .product-icon {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      place-items: center;
+      justify-self: center;
+      border-radius: 24px;
+      color: var(--cocoa);
+      background: linear-gradient(145deg, #fff7ed, #eac98f);
+      box-shadow: inset 0 -8px 14px rgba(44, 26, 14, 0.12);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .product-card strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 17px;
+    }
+
+    .product-card span:not(.product-icon) {
+      display: block;
+      color: #e9d8c5;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .bundle-section {
+      display: none;
+    }
+
+    .bundle-section.is-visible {
+      display: block;
+    }
+
+    .bundle-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .bundle-column {
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 18px;
+      background: rgba(250, 246, 240, 0.72);
+    }
+
+    .bundle-column-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--cocoa);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+    }
+
+    .bundle-column .step {
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+    }
+
+    .bundle-column .step:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .bundle-common {
+      border: 1px solid rgba(200, 155, 86, 0.48);
+      border-radius: 26px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(250, 246, 240, 0.95), rgba(232, 211, 181, 0.45));
+    }
+
+    .single-section.is-hidden {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        display: grid;
+      }
+
+      .preview-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding-top: 24px;
+      }
+
+      .configurator {
+        padding: 18px;
+      }
+
+      .option-grid,
+      .option-grid.two,
+      .product-type-grid,
+      .bundle-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-switcher {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Trois Moulins Atelier</p>
+        <h1>Соберите авторский шоколадный набор</h1>
+      </div>
+      <p class="hero-copy">
+        Выберите формат, шоколад, начинку и упаковку, а предпросмотр покажет итоговый характер изделия.
+      </p>
+    </header>
+
+    <div class="layout">
+      <section class="panel configurator" aria-label="Конфигуратор изделия">
+        <div class="mode-switcher" role="tablist" aria-label="Режим конфигуратора">
+          <button class="mode-button is-active" type="button" data-mode="single" aria-selected="true">Одно изделие</button>
+          <button class="mode-button" type="button" data-mode="bundle" aria-selected="false">Комплект</button>
+        </div>
+
+        <div class="single-section" data-section="single">
+          <section class="step" aria-labelledby="product-type-title">
+            <div class="step-header">
+              <h2 id="product-type-title">Тип изделия</h2>
+              <span class="step-kicker">Шаг 1</span>
+            </div>
+            <div class="product-type-grid" data-choice-group="type">
+              <button class="product-card is-selected" type="button" data-value="Конфеты" data-icon="◆">
+                <span class="product-icon">◆</span>
+                <span>
+                  <strong>Конфеты</strong>
+                  <span>Набор корпусных конфет ручной работы</span>
+                </span>
+              </button>
+              <button class="product-card" type="button" data-value="Плитка" data-icon="▰">
+                <span class="product-icon">▰</span>
+                <span>
+                  <strong>Плитка</strong>
+                  <span>Шоколадная плитка с выбранными акцентами</span>
+                </span>
+              </button>
+              <button class="product-card" type="button" data-value="Трюфели" data-icon="●">
+                <span class="product-icon">●</span>
+                <span>
+                  <strong>Трюфели</strong>
+                  <span>Мягкая текстура и насыщенный вкус какао</span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section class="step" aria-labelledby="single-chocolate-title">
+            <div class="step-header">
+              <h2 id="single-chocolate-title">Шоколад</h2>
+              <span class="step-kicker">Шаг 2</span>
+            </div>
+            <div class="option-grid" data-choice-group="chocolate">
+              <button class="choice is-selected" type="button" data-value="Молочный">Молочный</button>
+              <button class="choice" type="button" data-value="Тёмный">Тёмный</button>
+              <button class="choice" type="button" data-value="Белый">Белый</button>
+            </div>
+          </section>
+
+          <section class="step" aria-labelledby="single-filling-title">
+            <div class="step-header">
+              <h2 id="single-filling-title">Начинка</h2>
+              <span class="step-kicker">Шаг 3</span>
+            </div>
+            <div class="option-grid" data-choice-group="filling">
+              <button class="choice is-selected" type="button" data-value="Без начинки">Без начинки</button>
+              <button class="choice" type="button" data-value="Пралине">Пралине</button>
+              <button class="choice" type="button" data-value="Ганаш">Ганаш</button>
+              <button class="choice" type="button" data-value="Карамель">Карамель</button>
+              <button class="choice" type="button" data-value="Орех">Орех</button>
+              <button class="choice" type="button" data-value="Марципан">Марципан</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="bundle-section" data-section="bundle">
+          <div class="bundle-columns">
+            <section class="bundle-column" aria-labelledby="bundle-candy-title">
+              <h2 class="bundle-column-title" id="bundle-candy-title">Конфеты</h2>
+
+              <section class="step" aria-labelledby="bundle-candy-type-title">
+                <div class="step-header">
+                  <h3 id="bundle-candy-type-title">Тип изделия</h3>
+                  <span class="step-kicker">Конфеты</span>
+                </div>
+                <div class="product-type-grid" data-choice-group="bundleCandyType">
+                  <button class="product-card is-selected" type="button" data-value="Классические конфеты" data-icon="◆">
+                    <span class="product-icon">◆</span>
+                    <span>
+                      <strong>Классика</strong>
+                      <span>Корпусные конфеты для комплекта</span>
+                    </span>
+                  </button>
+                  <button class="product-card" type="button" data-value="Ассорти конфет" data-icon="✦">
+                    <span class="product-icon">✦</span>
+                    <span>
+                      <strong>Ассорти</strong>
+                      <span>Разные формы и вкусовые акценты</span>
+                    </span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="step" aria-labelledby="bundle-candy-chocolate-title">
+                <div class="step-header">
+                  <h3 id="bundle-candy-chocolate-title">Шоколад</h3>
+                  <span class="step-kicker">Шаг</span>
+                </div>
+                <div class="option-grid" data-choice-group="bundleCandyChocolate">
+                  <button class="choice is-selected" type="button" data-value="Молочный">Молочный</button>
+                  <button class="choice" type="button" data-value="Тёмный">Тёмный</button>
+                  <button class="choice" type="button" data-value="Белый">Белый</button>
+                </div>
+              </section>
+
+              <section class="step" aria-labelledby="bundle-candy-filling-title">
+                <div class="step-header">
+                  <h3 id="bundle-candy-filling-title">Начинка</h3>
+                  <span class="step-kicker">После шоколада</span>
+                </div>
+                <div class="option-grid" data-choice-group="bundleCandyFilling">
+                  <button class="choice is-selected" type="button" data-value="Без начинки">Без начинки</button>
+                  <button class="choice" type="button" data-value="Пралине">Пралине</button>
+                  <button class="choice" type="button" data-value="Ганаш">Ганаш</button>
+                  <button class="choice" type="button" data-value="Карамель">Карамель</button>
+                  <button class="choice" type="button" data-value="Орех">Орех</button>
+                  <button class="choice" type="button" data-value="Марципан">Марципан</button>
+                </div>
+              </section>
+            </section>
+
+            <section class="bundle-column" aria-labelledby="bundle-chocolate-title">
+              <h2 class="bundle-column-title" id="bundle-chocolate-title">Шоколад</h2>
+
+              <section class="step" aria-labelledby="bundle-bar-type-title">
+                <div class="step-header">
+                  <h3 id="bundle-bar-type-title">Тип изделия</h3>
+                  <span class="step-kicker">Шоколад</span>
+                </div>
+                <div class="product-type-grid" data-choice-group="bundleBarType">
+                  <button class="product-card is-selected" type="button" data-value="Плитка" data-icon="▰">
+                    <span class="product-icon">▰</span>
+                    <span>
+                      <strong>Плитка</strong>
+                      <span>Классическая шоколадная плитка</span>
+                    </span>
+                  </button>
+                  <button class="product-card" type="button" data-value="Медианты" data-icon="◐">
+                    <span class="product-icon">◐</span>
+                    <span>
+                      <strong>Медианты</strong>
+                      <span>Тонкие диски с декором</span>
+                    </span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="step" aria-labelledby="bundle-bar-chocolate-title">
+                <div class="step-header">
+                  <h3 id="bundle-bar-chocolate-title">Шоколад</h3>
+                  <span class="step-kicker">Шаг</span>
+                </div>
+                <div class="option-grid" data-choice-group="bundleBarChocolate">
+                  <button class="choice is-selected" type="button" data-value="Тёмный">Тёмный</button>
+                  <button class="choice" type="button" data-value="Молочный">Молочный</button>
+                  <button class="choice" type="button" data-value="Белый">Белый</button>
+                </div>
+              </section>
+            </section>
+          </div>
+
+          <section class="bundle-common" aria-labelledby="bundle-package-title">
+            <div class="step-header">
+              <h2 id="bundle-package-title">Упаковка комплекта</h2>
+              <span class="step-kicker">Общий шаг</span>
+            </div>
+            <div class="option-grid two" data-choice-group="bundlePackaging">
+              <button class="choice is-selected" type="button" data-value="Подарочная коробка">Подарочная коробка</button>
+              <button class="choice" type="button" data-value="Без упаковки">Без упаковки</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <aside class="panel preview-panel" aria-label="Предпросмотр">
+        <div class="preview-header">
+          <h2>Предпросмотр</h2>
+          <span class="preview-badge">Предпросмотр</span>
+        </div>
+        <div class="svg-preview">
+          <svg viewBox="0 0 420 420" role="img" aria-labelledby="previewSvgTitle previewSvgDesc">
+            <title id="previewSvgTitle">Предпросмотр шоколадного изделия</title>
+            <desc id="previewSvgDesc">Стилизованная SVG-иллюстрация выбранного изделия</desc>
+            <defs>
+              <linearGradient id="boxGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#4a2e1a"></stop>
+                <stop offset="100%" stop-color="#2c1a0e"></stop>
+              </linearGradient>
+              <linearGradient id="goldGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+                <stop offset="0%" stop-color="#f1d59d"></stop>
+                <stop offset="100%" stop-color="#c89b56"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="64" y="82" width="292" height="258" rx="36" fill="url(#boxGradient)"></rect>
+            <rect x="84" y="104" width="252" height="214" rx="26" fill="#fff7ed" opacity="0.95"></rect>
+            <path d="M88 176h248" stroke="#e6d3bd" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M88 248h248" stroke="#e6d3bd" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M210 104v214" stroke="#e6d3bd" stroke-width="8" stroke-linecap="round"></path>
+            <g id="previewPieces" fill="url(#goldGradient)" stroke="#2c1a0e" stroke-width="5">
+              <path d="M144 128l34 34-34 34-34-34z"></path>
+              <path d="M276 128l34 34-34 34-34-34z"></path>
+              <circle cx="144" cy="248" r="34"></circle>
+              <circle cx="276" cy="248" r="34"></circle>
+            </g>
+            <path d="M118 68c45 26 139 26 184 0" fill="none" stroke="#c89b56" stroke-width="14" stroke-linecap="round"></path>
+            <text x="210" y="374" text-anchor="middle" fill="#2c1a0e" font-family="Georgia, serif" font-size="28" font-weight="700">Trois Moulins</text>
+          </svg>
+        </div>
+        <div class="preview-footer">
+          <h3 class="preview-title" id="summaryTitle">Конфеты</h3>
+          <p class="preview-details" id="summaryDetails">Молочный шоколад, без начинки.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const state = {
+      mode: "single",
+      type: "Конфеты",
+      chocolate: "Молочный",
+      filling: "Без начинки",
+      bundleCandyType: "Классические конфеты",
+      bundleCandyChocolate: "Молочный",
+      bundleCandyFilling: "Без начинки",
+      bundleBarType: "Плитка",
+      bundleBarChocolate: "Тёмный",
+      bundlePackaging: "Подарочная коробка"
+    };
+
+    const summaryTitle = document.querySelector("#summaryTitle");
+    const summaryDetails = document.querySelector("#summaryDetails");
+    const singleSection = document.querySelector('[data-section="single"]');
+    const bundleSection = document.querySelector('[data-section="bundle"]');
+    const modeButtons = document.querySelectorAll("[data-mode]");
+    const previewPieces = document.querySelector("#previewPieces");
+
+    function setSelected(button) {
+      const group = button.closest("[data-choice-group]");
+
+      group.querySelectorAll(".is-selected").forEach((selectedButton) => {
+        selectedButton.classList.remove("is-selected");
+      });
+
+      button.classList.add("is-selected");
+      state[group.dataset.choiceGroup] = button.dataset.value;
+      updatePreview();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      modeButtons.forEach((button) => {
+        const isActive = button.dataset.mode === mode;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-selected", String(isActive));
+      });
+
+      singleSection.classList.toggle("is-hidden", mode !== "single");
+      bundleSection.classList.toggle("is-visible", mode === "bundle");
+      updatePreview();
+    }
+
+    function updatePreviewShape() {
+      const shapeMap = {
+        "Конфеты": '<path d="M144 128l34 34-34 34-34-34z"></path><path d="M276 128l34 34-34 34-34-34z"></path><circle cx="144" cy="248" r="34"></circle><circle cx="276" cy="248" r="34"></circle>',
+        "Плитка": '<rect x="112" y="130" width="64" height="64" rx="12"></rect><rect x="244" y="130" width="64" height="64" rx="12"></rect><rect x="112" y="218" width="64" height="64" rx="12"></rect><rect x="244" y="218" width="64" height="64" rx="12"></rect>',
+        "Трюфели": '<circle cx="144" cy="162" r="34"></circle><circle cx="276" cy="162" r="34"></circle><circle cx="144" cy="248" r="34"></circle><circle cx="276" cy="248" r="34"></circle>'
+      };
+
+      previewPieces.innerHTML = state.mode === "bundle"
+        ? shapeMap["Конфеты"]
+        : shapeMap[state.type];
+    }
+
+    function updatePreview() {
+      updatePreviewShape();
+
+      if (state.mode === "bundle") {
+        summaryTitle.textContent = "Комплект";
+        summaryDetails.textContent = [
+          `Конфеты: ${state.bundleCandyType}, ${state.bundleCandyChocolate.toLowerCase()} шоколад, ${state.bundleCandyFilling.toLowerCase()}`,
+          `Шоколад: ${state.bundleBarType}, ${state.bundleBarChocolate.toLowerCase()}`,
+          `Упаковка: ${state.bundlePackaging.toLowerCase()}`
+        ].join(". ") + ".";
+        return;
+      }
+
+      summaryTitle.textContent = state.type;
+      summaryDetails.textContent = `${state.chocolate} шоколад, ${state.filling.toLowerCase()}.`;
+    }
+
+    document.querySelectorAll("[data-choice-group] button").forEach((button) => {
+      button.addEventListener("click", () => setSelected(button));
+    });
+
+    modeButtons.forEach((button) => {
+      button.addEventListener("click", () => setMode(button.dataset.mode));
+    });
+  </script>
+</body>
+</html>
